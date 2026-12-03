@@ -1,0 +1,15 @@
+name: APK Uret
+on: [push, workflow_dispatch]
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with: {channel: stable}
+      - run: flutter pub get
+        working-directory: mobile_flutter
+      - run: flutter build apk --release
+        working-directory: mobile_flutter
+      - uses: actions/upload-artifact@v4
+        with: {name: yol-arkadasi-apk, path: mobile_flutter/build/app/outputs/flutter-apk/app-release.apk}

@@ -1,0 +1,13 @@
+services:
+  db:
+    image: postgis/postgis:16-3.4
+    environment:
+      POSTGRES_PASSWORD: yol123
+      POSTGRES_DB: yol
+  redis:
+    image: redis:7
+  api:
+    build: ./backend_fastapi
+    ports: ["8000:8000"]
+    environment:
+      DATABASE_URL: postgresql+psycopg2://postgres:yol123@db:5432/yol
