@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Güzergâh</title>
+</head>
+<body>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<link rel="stylesheet" href="src/styles.css" />
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<div id="gz">
+  <header id="gzTop">
+    <div class="brand"><span class="mark">🛣️</span><div><b>Güzergâh</b><small>şehirler + ilçeler arası yolculuk</small></div></div>
+    <nav class="tabs">
+      <button data-tab="yolcu" class="on">🧭 Yolcu</button>
+      <button data-tab="sofor" id="soforTab" hidden>🧑‍✈️ Seferlerim</button>
+      <button data-tab="takip">📍 Canlı Takip</button>
+    </nav>
+    <div class="who">
+      <select id="roleSel" title="Demo rolü">
+        <option value="yolcu">Yolcu: Elif</option>
+        <option value="surucu">Sürücü: Mehmet</option>
+        <option value="ebeveyn">Ebeveyn: Ayşe</option>
+      </select>
+    </div>
+  </header>
+
+  <!-- YOLCU -->
+  <main id="tab-yolcu" class="tab on">
+    <div class="verifySlot"></div>
+    <section class="search card">
+      <h2>Nereye gitmek istiyorsun?</h2>
+      <div class="srow">
+        <div class="fld"><label>Kalkış (il — ilçe)</label><input id="fromInp" placeholder="ör. İstanbul — Kadıköy" autocomplete="off" /><div id="fromSug" class="sug"></div></div>
+        <button id="swapBtn" title="Yön değiştir">⇄</button>
+        <div class="fld"><label>Varış (il — ilçe)</label><input id="toInp" placeholder="ör. Ankara — Çankaya" autocomplete="off" /><div id="toSug" class="sug"></div></div>
+      </div>
+      <div class="srow2">
+        <label>Tarih <input type="date" id="dateInp" /></label>
+        <label>Min. koltuk <input type="number" id="seatInp" min="1" max="20" value="1" /></label>
+        <label>Min. sürücü puanı <select id="rateInp"><option value="0">Fark etmez</option><option value="4">4.0+</option><option value="4.5">4.5+</option><option value="4.8">4.8+</option></select></label>
+      </div>
+      <details class="filters"><summary>Detaylı filtreler</summary>
+        <div class="frow">
+          <label><input type="checkbox" id="fWoman" /> Kadın / aile öncelikli</label>
+          <label><input type="checkbox" id="fPet" /> Evcil hayvan kabulü</label>
+          <label><input type="checkbox" id="fSmoke" /> Sigara içilmeyen araç</label>
+          <label>Maks. bagaj <select id="fBag"><option value="0">Fark etmez</option><option value="1">1+</option><option value="2">2+</option><option value="3">3+</option></select></label>
+        </div>
+      </details>
+      <button id="searchBtn" class="primary big">Sefer Ara</button>
+    </section>
+    <section id="tripList" class="list"></section>
+    <section id="tripDetail" class="card" hidden></section>
+  </main>
+
+  <!-- SÜRÜCÜ -->
+  <main id="tab-sofor" class="tab">
+    <section class="card">
+      <h2>Seferlerim ve yolcularım</h2>
+      <div class="verifySlot"></div>
+      <p class="muted small">Yalnızca kendi seferlerindeki yolcuları görürsün. Bekleyen talepleri onayla veya reddet; yolcu profilini incele.</p>
+      <div id="driverTrips" class="list"></div>
+    </section>
+  </main>
+
+  <!-- CANLI TAKİP -->
+  <main id="tab-takip" class="tab">
+    <section class="card">
+      <h2>Canlı sefer takibi</h2>
+      <div class="srow">
+        <div class="fld"><label>Takip kodu</label><input id="trackCode" placeholder="ör. GZ-7X2K9P" /></div>
+        <button id="trackBtn" class="primary">İzlemeye Başla</button>
+      </div>
+      <div id="trackInfo" class="muted small">Yolcunun paylaştığı kodu yaz — giriş gerekmez. Ebeveyn hesabı bağlıysa seferlerin aşağıda listelenir.</div>
+      <div id="parentTrips" class="list"></div>
+    </section>
+    <section class="card"><div id="liveMap" class="map"></div>
+      <div id="liveStats" class="stats"></div>
+      <div class="trow">
+        <button id="sosBtn" class="danger" hidden>🆘 ACİL DURUM (SOS)</button>
+        <button id="devBtn" class="small" hidden>↩ Rota dışına sapmayı simüle et</button>
+      </div>
+      <div id="liveWarn" class="warn" hidden></div>
+    </section>
+  </main>
+
+  <div id="modal" hidden><div class="mbox"><button id="modalX">✕</button><div id="modalBody"></div></div></div>
+  <footer class="foot">Demo: veriler tarayıcıda saklanır (localStorage). Gerçek kurulum: <b>src/server/README.md</b> + <b>src/server/schema.sql</b>. Yönetim paneli ayrı uygulamadır: <b>src/admin-panel/</b>. Harita: © OpenStreetMap.</footer>
+</div>
+<script type="module" src="src/js/app.js"></script>
+<style>html{color-scheme:light dark}</style>
+
+</body>
+</html>
